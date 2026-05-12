@@ -1,0 +1,10 @@
+# Na raiz broadcast-app/
+echo "node_modules/
+functions/node_modules/
+web/node_modules/
+functions/lib/
+web/dist/
+.env
+.env.local
+.firebase/
+" > .gitignore
