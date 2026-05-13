@@ -104,6 +104,7 @@ firebase deploy --only firestore:indexes
 A Cloud Function `processScheduledMessages` é executada **automaticamente a cada 1 minuto** via Cloud Scheduler (Pub/Sub).
 
 Ela busca todas as mensagens com:
+
 - `status == "scheduled"`
 - `scheduledAt <= now`
 
@@ -125,7 +126,20 @@ allow read, write: if request.auth.uid == resource.data.userId;
 ## Paradigma funcional
 
 O código segue paradigma **funcional**, sem classes ou orientação a objeto:
+
 - Serviços são funções puras exportadas
 - Hooks customizam `useState` + `useEffect`
 - Contextos usam `createContext` + providers funcionais
 - Nenhum `class` no código do projeto
+
+## ⚠️ Observação sobre Cloud Functions
+
+O deploy das functions requer o **plano Blaze** (pay-as-you-go) no Firebase.
+O uso dentro do free tier é gratuito (~43.000 invocações/mês para o scheduler de 1 min).
+
+Para ativar:
+
+1. Console Firebase → "Fazer upgrade" → Blaze
+2. Depois: `firebase deploy --only functions`
+
+O restante do app (hosting, firestore, auth) funciona normalmente no plano Spark.
